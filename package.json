@@ -5,11 +5,23 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "neostandard": "^0.12.1",
-    "typescript-eslint": "^8.27.0"
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-import-x": "^4.18.1",
+    "neostandard": "^0.14.1",
+    "typescript-eslint": "^8.74.0"
   },
   "peerDependencies": {
-    "eslint": "^9.23.0",
-    "eslint-plugin-jsdoc": "^50.6.9"
+    "@eslint/compat": "^2.1.1",
+    "eslint": "^10.0.0",
+    "eslint-plugin-jsdoc": "^65.6.3",
+    "eslint-plugin-react": "^7.37.5"
+  },
+  "peerDependenciesMeta": {
+    "@eslint/compat": {
+      "optional": true
+    },
+    "eslint-plugin-react": {
+      "optional": true
+    }
   }
 }
