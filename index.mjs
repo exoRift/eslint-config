@@ -1,7 +1,10 @@
 import { neostandard, plugins } from 'neostandard'
 import importX from 'eslint-plugin-import-x'
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
+import knexPlugin from './knex.mjs'
 const tseslint = plugins['typescript-eslint']
+
+export { knexPlugin }
 
 // The React rules neostandard carried before 0.13, which dropped them for lack of an ESLint 10 compatible plugin
 const REACT_RULES = {
@@ -47,8 +50,9 @@ async function loadReactPlugin () {
  * @param options.useJSDoc   Use JSDoc plugin
  * @param options.noExplicit Turn off explicit function return types
  * @param options.react      Lint React: 'register' adds eslint-plugin-react, 'configure' only sets its rules for a plugin something else registers
+ * @param options.knex       Enforce the Knex query style: explicit where operators, .finally() on executed queries, one link per line
  */
-export async function config ({ ignores = [], useJSDoc = false, noExplicit = false, react } = {}) {
+export async function config ({ ignores = [], useJSDoc = false, noExplicit = false, react, knex = false } = {}) {
   const jsdoc = useJSDoc ? await import('eslint-plugin-jsdoc').then((v) => v.default).catch(() => undefined) : undefined
   const reactPlugin = react === 'register' ? await loadReactPlugin() : undefined
 
@@ -357,6 +361,20 @@ export async function config ({ ignores = [], useJSDoc = false, noExplicit = fal
         "@stylistic/generator-star-spacing": ["error", "after"]
       }
     },
+    ...(knex
+      ? [{
+        name: 'knex',
+        files: ['**/*.ts', '**/*.tsx', '**/*.mts', '**/*.cts'],
+        ignores,
+        plugins: { knex: knexPlugin },
+        rules: {
+          'knex/explicit-where-operator': 'error',
+          'knex/finally-on-execute': 'error',
+          'knex/chain-layout': 'error'
+        }
+      }]
+      : []
+    ),
     {
       name: 'vanilla overrides',
       files: ['**/*.*js'],
